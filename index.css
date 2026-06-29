@@ -18,6 +18,11 @@ body {
   padding: 24px 300px;
 }
 
+/* Hamburger — hidden di desktop */
+.hamburger {
+  display: none;
+}
+
 .logo {
   font-size: 22px;
   font-weight: 700;
@@ -1353,4 +1358,356 @@ body {
 
 .footer-bottom p:last-child {
   color: #aaa;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 1024px)
+════════════════════════════════════════ */
+@media (max-width: 1024px) {
+
+  /* Navbar */
+  .navbar {
+    padding: 20px 40px;
+  }
+  .nav-links {
+    gap: 24px;
+  }
+
+  /* Home */
+  .home {
+    padding: 48px 40px 60px;
+    gap: 40px;
+  }
+  .home-image {
+    width: 340px;
+  }
+  .home-img-wrap::before {
+    width: 260px;
+    height: 260px;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    padding: 24px 40px;
+  }
+
+  /* Featured & Why */
+  .featured-section,
+  .why-section {
+    padding: 56px 40px;
+  }
+  .featured-grid,
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* About */
+  .about-hero {
+    padding: 48px 40px 0;
+  }
+  .about {
+    padding: 60px 40px;
+  }
+  .about-story {
+    gap: 36px;
+  }
+  .about-story-image {
+    width: 280px;
+  }
+  .about-highlights {
+    gap: 20px;
+  }
+
+  /* Menu */
+  .menu-section {
+    padding: 48px 40px 60px;
+  }
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Rating */
+  .rating-section {
+    padding: 48px 40px 60px;
+  }
+  .review-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contact */
+  .contact-section {
+    padding: 48px 40px 60px;
+  }
+  .contact-wrapper {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* Footer */
+  .footer-top {
+    padding: 48px 40px 36px;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .footer-bottom {
+    padding: 18px 40px;
+  }
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 600px)
+════════════════════════════════════════ */
+@media (max-width: 600px) {
+
+  /* Navbar */
+  .navbar {
+    padding: 16px 20px;
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  /* Hamburger button */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 200;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #1a1a1a;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+    transform-origin: center;
+  }
+  /* Animasi X saat open */
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Nav menu — tersembunyi default, muncul saat .open */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    background: #fff;
+    border-top: 1px solid #f0ebe3;
+    padding: 8px 0 16px;
+    order: 3;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 12px 4px;
+    font-size: 15px;
+    border-bottom: 1px solid #f5f0ea;
+  }
+  .nav-links a:last-child {
+    border-bottom: none;
+  }
+
+  /* Home */
+  .home {
+    flex-direction: column;
+    padding: 36px 20px 48px;
+    min-height: unset;
+    gap: 32px;
+    text-align: center;
+    align-items: center;
+  }
+  .home-content {
+    max-width: 100%;
+    align-items: center;
+  }
+  .home-content h1 {
+    font-size: 26px;
+  }
+  .home-badge,
+  .tagline {
+    align-self: center;
+  }
+  .home-actions {
+    justify-content: center;
+  }
+  .home-image {
+    width: 100%;
+  }
+  .home-img-wrap::before {
+    width: 220px;
+    height: 220px;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .stat-sep {
+    display: none;
+  }
+  .stat-item {
+    flex: 1 1 40%;
+  }
+  .stat-val {
+    font-size: 22px;
+  }
+
+  /* Featured */
+  .featured-section {
+    padding: 40px 20px;
+  }
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  /* Why us */
+  .why-section {
+    padding: 40px 20px;
+  }
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .why-card {
+    padding: 20px 16px;
+  }
+
+  /* About hero */
+  .about-hero {
+    padding: 36px 20px 0;
+    text-align: center;
+    align-items: center;
+  }
+  .about-hero h1 {
+    font-size: 26px;
+  }
+  .about-hero p {
+    max-width: 100%;
+  }
+
+  /* About */
+  .about {
+    padding: 40px 20px;
+    gap: 48px;
+  }
+  .about-story {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .about-story-text {
+    max-width: 100%;
+  }
+  .about-story-image {
+    width: 100%;
+  }
+  .about-story-image img {
+    height: 220px;
+  }
+  .about-highlights {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .values-grid {
+    flex-direction: column !important;
+    gap: 16px !important;
+    align-items: center;
+  }
+  .value-item {
+    max-width: 100% !important;
+    width: 100%;
+  }
+  .about-values {
+    padding: 28px 20px !important;
+  }
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    display: grid;
+  }
+  .team-card {
+    width: 100%;
+  }
+  .timeline {
+    padding-left: 12px;
+  }
+
+  /* Menu */
+  .menu-section {
+    padding: 36px 20px 48px;
+  }
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .menu-tabs {
+    gap: 8px;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  /* Rating */
+  .rating-section {
+    padding: 36px 20px 48px;
+  }
+  .rating-stats {
+    padding: 24px 20px;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 100%;
+  }
+  .stat-divider {
+    width: 60px;
+    height: 1px;
+  }
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Contact */
+  .contact-section {
+    padding: 36px 20px 48px;
+  }
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .contact-form {
+    padding: 24px 20px;
+  }
+
+  /* Footer */
+  .footer-top {
+    padding: 40px 20px 28px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .footer-bottom {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  /* Headings */
+  .menu-header h2,
+  .rating-header h2,
+  .contact-header h2,
+  .featured-header h2,
+  .why-header h2 {
+    font-size: 22px;
+  }
 }

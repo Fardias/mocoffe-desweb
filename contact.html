@@ -14,13 +14,16 @@
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="logo">MOCOFFE</div>
-    <nav class="nav-links">
+    <nav class="nav-links" id="navMenu">
       <a href="index.html">Home</a>
       <a href="about.html">About us</a>
       <a href="menu.html">Menu</a>
       <a href="rating.html">Rating</a>
       <a href="contact.html" class="active">Contact</a>
     </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <!-- CONTACT SECTION -->
@@ -121,6 +124,21 @@
       document.getElementById('formSuccess').style.display = 'block';
       e.target.reset();
     }
+
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    navMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+      });
+    });
   </script>
 
 
